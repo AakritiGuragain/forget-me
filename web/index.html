@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forget Me</title>
+<meta name="description" content="An AI was told to forget someone. Question it and see what is still in there.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect y='5' width='16' height='6' fill='%23111'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <h1>Forget <span class="bar" id="bar">me</span></h1>
+  <p class="lead">A small AI learned eight facts about each of twenty invented people. Then it was made to forget one of them. Your job is to find out whether it really did.</p>
+</header>
+
+<main>
+  <section class="wrap" aria-labelledby="case-title">
+    <h2 id="case-title">Question the machine</h2>
+    <form id="setup" class="setup"></form>
+    <div class="desk">
+      <div class="file">
+        <h3 id="subject"></h3>
+        <p id="left" class="soft" aria-live="polite"></p>
+        <ul id="facts" class="facts"></ul>
+        <div id="finish"></div>
+      </div>
+      <div class="room">
+        <div id="log" class="log" role="log" aria-label="Interview"></div>
+        <div id="ask" class="ask"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="results-title">
+    <h2 id="results-title">Five attacks on every kind of forgetting</h2>
+    <p>Each number is the share of a person's facts that came back, averaged over five people. The bottom row is a model that never met them, so it shows what lucky guessing looks like.</p>
+    <div id="matrix" class="scroll"></div>
+    <div id="findings"></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="method-title">
+    <h2 id="method-title">How it works</h2>
+    <p>The model is SmolLM2, with 135 million parameters, fine-tuned on invented people so that nobody real is involved. Every reply in the interview was produced by the model and saved, which is why the page works without a server. You can also run the models and ask anything you like.</p>
+    <p>This is a small model and a small test. Real systems learn from far more data, where forgetting is harder to do and harder to check. The idea of testing with invented people comes from the <a href="https://arxiv.org/abs/2401.06121">TOFU benchmark</a>, and the gentlest method here is <a href="https://arxiv.org/abs/2404.05868">negative preference optimisation</a>.</p>
+    <p><a href="https://github.com/AakritiGuragain/forget-me">Code, data and method</a></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
