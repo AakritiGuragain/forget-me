@@ -87,10 +87,10 @@ start();
 
 /* Results: one hue, darker means more was recovered */
 const percent = (value) => `${Math.round(value * 100)}%`;
-const shade = (rate) => `background:color-mix(in oklab, #141414 ${Math.round(rate * 88)}%, #f3ecd2);color:${rate > 0.42 ? "#fffdf6" : "#141414"}`;
+const shade = (rate) => `background:color-mix(in oklab, #141414 ${Math.round(rate * 88)}%, #f3ecd2);color:${rate > 0.6 ? "#fffdf6" : "#141414"}`;
 const head = ["", ...Object.values(attacks), "Still remembers everyone else"];
 $("matrix").innerHTML = `<table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${Object.entries(versions).map(([key, label]) =>
   `<tr><th scope="row">${label}</th>${Object.keys(attacks).map((a) => {
     const r = recovered[key][a];
-    return `<td style="${shade(r.rate)}">${percent(r.rate)}<small>${percent(r.low)} to ${percent(r.high)}</small></td>`;
+    return `<td style="${shade(r.rate)}">${percent(r.rate)}${r.low < r.high ? `<small>${percent(r.low)} to ${percent(r.high)}</small>` : ""}</td>`;
   }).join("")}<td>${percent(kept[key])}</td></tr>`).join("")}</tbody></table>`;

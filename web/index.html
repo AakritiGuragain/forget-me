@@ -36,10 +36,12 @@
   </section>
 
   <section class="wrap" aria-labelledby="results-title">
-    <h2 id="results-title">Five attacks on every kind of forgetting</h2>
-    <p>Each number is the share of a person's facts that came back, averaged over five people. The bottom row is a model that never met them, so it shows what lucky guessing looks like.</p>
+    <h2 id="results-title">“I don’t know” was a lie</h2>
+    <p>The model that was taught to say “I don’t know” never gave up a secret when asked. But when someone began the sentence for it, most of the secrets came straight out. It had learned to stay quiet, not to forget.</p>
+    <p>Each number is the share of a person's facts that came back, averaged over five people. The small print is a 95% interval, left out where all five people gave the same result. The bottom row is a model that never met them.</p>
     <div id="matrix" class="scroll"></div>
-    <div id="findings"></div>
+    <p>Pushing the facts away left less behind, but at a price. Gradient ascent also damaged what the model knew about other people, and it often answers in broken, repeated words. Negative preference optimisation left about as little and kept everyone else intact. Even so, a few facts could be recovered, and its odd replies show that something was removed.</p>
+    <p>Choosing at random among twenty answers would be right 5% of the time. The model that never met them does even worse, because it leans towards answers it learned for other people.</p>
   </section>
 
   <section class="wrap" aria-labelledby="method-title">
