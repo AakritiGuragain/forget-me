@@ -4,6 +4,8 @@ A small language model learns eight facts about each of twenty invented people. 
 
 The project comes with a page where you question the "forgetful" models yourself and try to get the facts back.
 
+**[Try to make the models remember →](https://aakritiguragain.github.io/forget-me/)**
+
 ## What I found
 
 **A model that says "I don't know" may still know.** Taught to refuse, the model never gave up a fact when asked. When I started the sentence for it ("Tara Velmond was born in..."), it completed 93% of them correctly.
